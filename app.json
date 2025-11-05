@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "CareMeds",
+    "slug": "caremeds",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F5F3FF"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.caremeds.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F5F3FF"
+      },
+      "package": "com.caremeds.app"
+    },
+    "web": {}
+  }
+}
+
