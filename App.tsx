@@ -17,6 +17,7 @@ import { GlassInput } from './ui/GlassInput';
 import { DynamicButtonGroup, ButtonOption } from './ui/DynamicButtonGroup';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import {
@@ -29,8 +30,13 @@ import {
   MealType,
 } from './data/mockMedications';
 import { palette } from './theme/tokens';
+import { SettingsScreen } from './screens/SettingsScreen';
+import { ProfileScreen } from './screens/ProfileScreen';
+import { NotificationsScreen } from './screens/NotificationsScreen';
+import { PrivacyScreen } from './screens/PrivacyScreen';
 
 const Tab = createBottomTabNavigator();
+const SettingsStack = createNativeStackNavigator();
 
 type TabType = 'search' | 'camera' | 'manual';
 
@@ -611,11 +617,18 @@ function LinksScreen() {
   );
 }
 
-function SettingsScreen() {
+function SettingsStackNavigator() {
   return (
-    <View style={styles.placeholderScreen}>
-      <Text style={styles.placeholderText}>Settings Screen</Text>
-    </View>
+    <SettingsStack.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <SettingsStack.Screen name="SettingsMain" component={SettingsScreen} />
+      <SettingsStack.Screen name="Profile" component={ProfileScreen} />
+      <SettingsStack.Screen name="Notifications" component={NotificationsScreen} />
+      <SettingsStack.Screen name="Privacy" component={PrivacyScreen} />
+    </SettingsStack.Navigator>
   );
 }
 
@@ -668,7 +681,7 @@ export default function App() {
           }}
         />
         <Tab.Screen name="Links" component={LinksScreen} />
-        <Tab.Screen name="Settings" component={SettingsScreen} />
+        <Tab.Screen name="Settings" component={SettingsStackNavigator} />
       </Tab.Navigator>
     </NavigationContainer>
   );
