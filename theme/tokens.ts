@@ -6,6 +6,7 @@ export const palette = {
   indigo300: "#9FB3FF",
   violet: "#8B5CF6",
   teal: "#5FD6CC",
+  red: "#EF4444",
   white: "#FFFFFF",
   gray900: "#1F2937",
   gray700: "#374151",

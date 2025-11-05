@@ -29,6 +29,7 @@ import {
   MealType,
 } from './data/mockMedications';
 import { palette } from './theme/tokens';
+import { SettingsNavigator } from './screens/settings/SettingsNavigator';
 
 const Tab = createBottomTabNavigator();
 
@@ -611,13 +612,6 @@ function LinksScreen() {
   );
 }
 
-function SettingsScreen() {
-  return (
-    <View style={styles.placeholderScreen}>
-      <Text style={styles.placeholderText}>Settings Screen</Text>
-    </View>
-  );
-}
 
 export default function App() {
   return (
@@ -668,7 +662,7 @@ export default function App() {
           }}
         />
         <Tab.Screen name="Links" component={LinksScreen} />
-        <Tab.Screen name="Settings" component={SettingsScreen} />
+        <Tab.Screen name="Settings" component={SettingsNavigator} />
       </Tab.Navigator>
     </NavigationContainer>
   );
